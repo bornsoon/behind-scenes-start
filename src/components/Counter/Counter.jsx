@@ -1,9 +1,9 @@
-import { useState, memo } from "react";
+import { useState, memo, useCallback } from "react";
 
-import IconButton from "../UI/IconButton";
-import MinusIcon from "../UI/Icons/MinusIcon";
-import PlusIcon from "../UI/Icons/PlusIcon";
-import CounterOutput from "./CounterOutput";
+import IconButton from "../UI/IconButton.js";
+import MinusIcon from "../UI/Icons/MinusIcon.js";
+import PlusIcon from "../UI/Icons/PlusIcon.js";
+import CounterOutput from "./CounterOutput.js";
 import { log } from "../../log.js";
 
 function isPrime(number) {
@@ -29,13 +29,14 @@ const Counter = memo(function Counter({ initialCount }) {
 
   const [counter, setCounter] = useState(initialCount);
 
-  function handleDecrement() {
+  // useCallback 사용으로 새로운 함수 객체 생성 방지
+  const handleDecrement = useCallback(function handleDecrement() {
     setCounter((prevCounter) => prevCounter - 1);
-  }
+  }, []); // (setCounter 객체는 바뀌지 않아서 의존성 배열에 추가 불필요)
 
-  function handleIncrement() {
+  const handleIncrement = useCallback(function handleIncrement() {
     setCounter((prevCounter) => prevCounter + 1);
-  }
+  }, []);
 
   return (
     <section className="counter">
