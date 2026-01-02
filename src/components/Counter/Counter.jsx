@@ -1,4 +1,4 @@
-import { useState, memo, useCallback } from "react";
+import { useState, memo, useCallback, useMemo } from "react";
 
 import IconButton from "../UI/IconButton.js";
 import MinusIcon from "../UI/Icons/MinusIcon.js";
@@ -25,11 +25,17 @@ function isPrime(number) {
 
 const Counter = memo(function Counter({ initialCount }) {
   log("<Counter /> rendered", 1);
-  const initialCountIsPrime = isPrime(initialCount);
+
+  // 의존성 배열에 추가한 변수가 적절한지 주의!
+  const initialCountIsPrime = useMemo(
+    () => isPrime(initialCount),
+    [initialCount]
+  );
 
   const [counter, setCounter] = useState(initialCount);
 
   // useCallback 사용으로 새로운 함수 객체 생성 방지
+  // IconButton에 같은 함수 객체 넘김으로써 memo 역할 활용
   const handleDecrement = useCallback(function handleDecrement() {
     setCounter((prevCounter) => prevCounter - 1);
   }, []); // (setCounter 객체는 바뀌지 않아서 의존성 배열에 추가 불필요)
